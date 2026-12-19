@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>穿搭风格自测 - 授权解锁</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "PingFang SC", "Microsoft Yahei", sans-serif;
+    }
+    body {
+      background-color: #f9f5ef;
+      padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 36px 28px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 4px 16px rgba(139, 119, 99, 0.08);
+    }
+    .title {
+      font-size: 20px;
+      color: #5a4b3f;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .tip-text {
+      color: #887b6e;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #e8dfd3;
+      border-radius: 14px;
+      font-size: 16px;
+      color: #444;
+      outline: none;
+      background: #fffbf7;
+    }
+    input:focus {
+      border-color: #c9b8a5;
+    }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background-color: #b99b7f;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #a88a6e;
+    }
+    .msg {
+      margin-top: 16px;
+      font-size: 14px;
+      text-align: center;
+    }
+    .error {
+      color: #d66b6b;
+    }
+    .success {
+      color: #68a878;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">感谢光临本店✨</div>
+    <div class="tip-text">
+      请输入订单给到你的授权码解锁穿搭自测<br>
+      仅供娱乐参考，非专业测评
+    </div>
+    <input id="codeInput" placeholder="请输入授权码">
+    <button onclick="checkCode()">确认解锁</button>
+    <div class="msg" id="msgBox"></div>
+  </div>
+
+  <script>
+    // 固定密码
+    const validCodes = ["123456"];
+    // 你的穿搭测试公开链接
+    const targetUrl = "https://workbuddy.link/p/wvDge3KSbAdqHFmz748R9b?source=2";
+
+    function checkCode() {
+      const inputVal = document.getElementById("codeInput").value.trim();
+      const msgBox = document.getElementById("msgBox");
+      if (validCodes.includes(inputVal)) {
+        msgBox.className = "msg success";
+        msgBox.innerText = "授权成功，正在跳转...";
+        setTimeout(() => {
+          window.location.href = targetUrl;
+        }, 800);
+      } else {
+        msgBox.className = "msg error";
+        msgBox.innerText = "授权码无效，请核对后重试";
+      }
+    }
+  </script>
+</body>
+</html>
